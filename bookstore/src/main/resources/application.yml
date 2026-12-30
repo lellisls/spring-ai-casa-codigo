@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: bookstore
+
+  # PostgreSQL + pgvector store; started by the BootUI-enabled dev flow using
+  # bookstore/compose.yaml (pgvector/pgvector:pg17 on localhost:5432).
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bookstore
+    username: bookstore
+    password: bookstore
+
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+    ollama:
+      chat:
+        model: gemma3:4b
+      embedding:
+        model: mxbai-embed-large

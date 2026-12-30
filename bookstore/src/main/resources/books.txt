@@ -1,0 +1,7 @@
+Spring in Action teaches application development with the Spring framework, covering dependency injection, web MVC, data access, and REST APIs with practical examples.
+Spring Boot in Practice guides you through building production-ready services using auto-configuration, starters, Actuator, and testing tools.
+Spring Security in Action explains authentication, authorization, and OAuth 2 protection for web applications and APIs.
+Kubernetes for Developers covers containerizing Spring Boot applications, deploying them to clusters, and configuring probes, scaling, and rollouts.
+Domain-Driven Design distills strategic design, bounded contexts, aggregates, and ubiquitous language for complex software.
+Refactoring Legacy Code shows techniques to safely improve the structure of large existing codebases with tests and small steps.
+Clean Architecture presents ways to organize business rules, boundaries, and dependencies so systems remain maintainable over time.
