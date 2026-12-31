@@ -4,10 +4,16 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @RestController
 public class Top100MoviesRagApi {
@@ -24,6 +30,7 @@ public class Top100MoviesRagApi {
     private static final double SIMILARITY_THRESHOLD = 0.7;
 
     private final ChatClient chatClient;
+    private final VectorStore vectorStore;
 
     Top100MoviesRagApi(
             ChatClient.Builder chatClientBuilder,
@@ -38,6 +45,19 @@ public class Top100MoviesRagApi {
                                 .build())
                 .defaultSystem(SYSTEM)
                 .build();
+        this.vectorStore = vectorStore;
+    }
+
+    private List<String> similaritySearch(String query, double limit) {
+        return vectorStore.similaritySearch(
+                        SearchRequest.builder()
+                                .query(query)
+                                .topK(TOP_K)
+                                .similarityThreshold(limit)
+                                .build())
+                .stream()
+                .map(doc -> "Score " + doc.getMetadata().get("distance") + " | " + doc.getText())
+                .toList();
     }
 
     @GetMapping("/api/rag/movies")
@@ -47,5 +67,11 @@ public class Top100MoviesRagApi {
                 .user(query)
                 .call()
                 .content();
+    }
+
+    @GetMapping("/api/rag/movies-debug")
+    public Map<String, List<String>> debug(@RequestParam String query) {
+        return Stream.of(0.1, 0.3, 0.5, 0.7, 0.9)
+                .collect(Collectors.toMap(String::valueOf, limit -> similaritySearch(query, limit)));
     }
 }
