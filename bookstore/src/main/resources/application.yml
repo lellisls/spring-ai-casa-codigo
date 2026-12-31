@@ -13,6 +13,9 @@ spring:
     vectorstore:
       pgvector:
         initialize-schema: true
+        dimensions: 1536
+        distance-type: cosine_distance
+        index-type: HNSW
     ollama:
       chat:
         model: gemma3:4b
