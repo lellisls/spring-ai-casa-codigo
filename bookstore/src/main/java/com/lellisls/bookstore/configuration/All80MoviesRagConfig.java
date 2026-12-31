@@ -87,6 +87,7 @@ public class All80MoviesRagConfig {
             documents = Files.readAllLines(Path.of(movies.getURI()))
                     .stream()
                     .filter(line -> !line.isBlank())
+                    .distinct()
                     .map(line -> new Document(deterministicId(line), line, Map.of("filename", "movies-80s.txt")))
                     .toList();
         }
