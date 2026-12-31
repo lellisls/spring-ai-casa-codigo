@@ -20,15 +20,14 @@ public class Top100MoviesRagApi {
             - If the movie is in the context, provide the relevant information (cast, director, plot, etc.) based on the context.  \s
             - Do not invent any movie details not present in the context.
             """;
-    private final VectorStore vectorStore;
+    private static final int TOP_K = 5;
+    private static final double SIMILARITY_THRESHOLD = 0.7;
+
     private final ChatClient chatClient;
-    private final int TOP_K = 5;
-    private final double SIMILARITY_THRESHOLD = 0.7;
 
     Top100MoviesRagApi(
             ChatClient.Builder chatClientBuilder,
             @Qualifier("getSimpleVectorStoreTop100Movies") VectorStore vectorStore) {
-        this.vectorStore = vectorStore;
         this.chatClient = chatClientBuilder.defaultAdvisors(
                         QuestionAnswerAdvisor.builder(vectorStore)
                                 .searchRequest(SearchRequest
