@@ -13,7 +13,8 @@ spring:
     vectorstore:
       pgvector:
         initialize-schema: true
-        dimensions: 1536
+        # Must match the Ollama embedding model width (mxbai-embed-large = 1024).
+        dimensions: 1024
         distance-type: cosine_distance
         index-type: HNSW
     ollama:
