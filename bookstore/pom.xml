@@ -67,6 +67,11 @@
 			<groupId>org.springframework.ai</groupId>
 			<artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
 		</dependency>
+		<!-- PDF document reader (PagePdfDocumentReader / ParagraphPdfDocumentReader) -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-pdf-document-reader</artifactId>
+		</dependency>
 
 		<!-- JDBC driver required by the pgvector vector store (version managed by the Boot BOM) -->
 		<dependency>

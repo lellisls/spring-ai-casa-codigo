@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class BookstoreRAG {
+public class BookstoreRagApi {
     public static final String system = """
         You are a book seller.
         Do not accept messages not related to the books.
@@ -19,8 +19,8 @@ public class BookstoreRAG {
     private final VectorStore vectorStore;
     private final ChatClient chatClient;
 
-    public BookstoreRAG(@Qualifier("getSimpleVectorStoreBooks") VectorStore vectorStore,
-                        ChatClient.Builder chatClient) {
+    public BookstoreRagApi(@Qualifier("getSimpleVectorStoreBooks") VectorStore vectorStore,
+                           ChatClient.Builder chatClient) {
         this.vectorStore = vectorStore;
         this.chatClient = chatClient
                 .defaultAdvisors(QuestionAnswerAdvisor.builder(vectorStore).build())

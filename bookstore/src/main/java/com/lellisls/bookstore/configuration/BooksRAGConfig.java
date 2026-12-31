@@ -18,9 +18,9 @@ import java.util.List;
 import java.util.Map;
 
 @Configuration
-public class BookstoreRAGConfig {
+public class BooksRAGConfig {
 
-    private static final Logger log = LoggerFactory.getLogger(BookstoreRAGConfig.class);
+    private static final Logger log = LoggerFactory.getLogger(BooksRAGConfig.class);
 
     private final EmbeddingModel embeddingModel;
 
@@ -30,7 +30,7 @@ public class BookstoreRAGConfig {
     @Value("classpath:/books.txt")
     private Resource books;
 
-    BookstoreRAGConfig(EmbeddingModel embeddingModel) {
+    BooksRAGConfig(EmbeddingModel embeddingModel) {
         this.embeddingModel = embeddingModel;
     }
 
