@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### JMeter run artifacts (jmeter/run.sh) ###
+jmeter/results-*.jtl
+jmeter/report-*/
+jmeter/jmeter.log
